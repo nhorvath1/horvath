@@ -8,7 +8,12 @@
   "status": "Open to interesting projects",
   "headline": "Building clean, thoughtful software for the web.",
   "intro": "I enjoy designing simple, dependable tools with Python, modern web standards, and a focus on clarity.",
-  "domain": "",
+  "domain": "nhorvath.com",
+  "redirect_domains": [
+    "www.nhorvath.com",
+    "nicholashorvath.com",
+    "www.nicholashorvath.com"
+  ],
   "email": "hello@example.com",
   "location": "Based on Earth",
   "about": [
