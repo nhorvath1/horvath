@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero-section py-5">
+    <div class="container py-lg-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          {% if site.status %}
+            <span class="status-pill mb-4">
+              <span class="status-dot" aria-hidden="true"></span>
+              {{ site.status }}
+            </span>
+          {% endif %}
+          <h1 class="display-4 fw-bold hero-heading mb-4">
+            {{ site.headline }}
+          </h1>
+          <p class="lead text-body-secondary mb-4 hero-intro">
+            {{ site.intro }}
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#contact" class="btn btn-accent btn-lg px-4">
+              Get in Touch
+            </a>
+            <a href="#highlights" class="btn btn-outline-secondary btn-lg px-4">
+              Selected Work
+            </a>
+          </div>
+          {% if site.socials %}
+            <div class="d-flex align-items-center gap-3 pt-2">
+              {% for social in site.socials %}
+                <a
+                  href="{{ social.url }}"
+                  class="social-icon-link"
+                  aria-label="{{ social.name }}"
+                  title="{{ social.name }}"
+                  {% if social.url.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}
+                >
+                  <i class="bi {{ social.icon }}" aria-hidden="true"></i>
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="col-lg-5">
+          <div class="profile-card p-4 p-md-5 text-center mx-auto">
+            {% if site.photo %}
+              <img
+                src="{{ url_for('static', filename=site.photo) }}"
+                alt="{{ site.name }}"
+                class="profile-avatar mx-auto mb-4"
+              />
+            {% else %}
+              <div class="monogram-avatar mx-auto mb-4" aria-hidden="true">
+                {{ site.initials }}
+              </div>
+            {% endif %}
+            <h2 class="h4 fw-bold mb-1">{{ site.name }}</h2>
+            <p class="text-accent fw-medium mb-2">{{ site.role }}</p>
+            {% if site.location %}
+              <p class="text-body-secondary small mb-0">
+                <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ site.location }}
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="content-section py-5">
+    <div class="container py-lg-4">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-7">
+          <p class="section-eyebrow mb-2">About</p>
+          <h2 class="h2 fw-bold mb-4">A quick introduction</h2>
+          {% for paragraph in site.about %}
+            <p class="text-body-secondary fs-6 lh-lg {% if loop.last %}mb-0{% else %}mb-3{% endif %}">
+              {{ paragraph }}
+            </p>
+          {% endfor %}
+        </div>
+
+        <div class="col-lg-5">
+          <div class="surface-card p-4">
+            <h3 class="h6 text-uppercase fw-semibold text-body-secondary letter-spacing-sm mb-3">
+              Favorite Stack
+            </h3>
+            <div class="d-flex flex-wrap gap-2">
+              {% for skill in site.skills %}
+                <span class="skill-pill">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Section -->
+  <section id="highlights" class="content-section py-5">
+    <div class="container py-lg-4">
+      <div class="mb-4 mb-md-5">
+        <p class="section-eyebrow mb-2">Highlights</p>
+        <h2 class="h2 fw-bold mb-2">Selected work &amp; notes</h2>
+        <p class="text-body-secondary mb-0">
+          A few things I've built, explored, or written about recently.
+        </p>
+      </div>
+
+      <div class="d-flex flex-column gap-4">
+        {% for item in site.highlights %}
+          {% set display_host = item.url | replace('https://', '') | replace('http://', '') | replace('www.', '') | trim('/') %}
+          <article class="surface-card highlight-card showcase-card position-relative overflow-hidden">
+            <div class="row g-0 align-items-stretch">
+              {% if item.image %}
+                <div class="col-lg-7{% if loop.index is even %} order-lg-2{% endif %}">
+                  <div class="showcase-media{% if loop.index is even %} showcase-media-alt{% endif %} h-100 d-flex align-items-center">
+                    <div class="browser-frame w-100">
+                      <div class="browser-frame-bar" aria-hidden="true">
+                        <span class="browser-dot"></span>
+                        <span class="browser-dot"></span>
+                        <span class="browser-dot"></span>
+                        <span class="browser-url">{{ display_host }}</span>
+                      </div>
+                      <div class="highlight-thumb-wrap">
+                        <img
+                          src="{{ url_for('static', filename=item.image) }}"
+                          alt="{{ item.title }} website screenshot"
+                          class="highlight-thumb"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+
+              <div class="{% if item.image %}col-lg-5{% if loop.index is even %} order-lg-1{% endif %}{% else %}col-12{% endif %} d-flex">
+                <div class="p-4 p-lg-5 d-flex flex-column justify-content-center w-100">
+                  <div class="mb-3">
+                    <span class="category-label">{{ item.category }}</span>
+                  </div>
+                  {% if item.logo %}
+                    <h3 class="highlight-logo showcase-logo mb-3">
+                      <img
+                        src="{{ url_for('static', filename=item.logo) }}"
+                        alt=""
+                        class="highlight-logo-mark"
+                        aria-hidden="true"
+                      />
+                      <span class="highlight-logo-wordmark">
+                        {% if item.logo_wordmark %}
+                          {% for part in item.logo_wordmark -%}
+                            <span{% if part.color %} style="color: {{ part.color }}"{% endif %}>{{ part.text }}</span>
+                          {%- endfor %}
+                        {% else %}
+                          {{ item.title }}
+                        {% endif %}
+                      </span>
+                    </h3>
+                  {% else %}
+                    <h3 class="h4 fw-bold mb-3">{{ item.title }}</h3>
+                  {% endif %}
+                  <p class="text-body-secondary lh-lg mb-4">
+                    {{ item.description }}
+                  </p>
+                  <div class="d-flex flex-wrap gap-2 mb-4">
+                    {% for tag in item.tags %}
+                      <span class="tag-pill">{{ tag }}</span>
+                    {% endfor %}
+                  </div>
+                  {% if item.url %}
+                    <div class="mt-auto pt-1">
+                      <a
+                        href="{{ item.url }}"
+                        class="showcase-link stretched-link"
+                        {% if item.url.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}
+                      >
+                        <span>Visit {{ display_host }}</span>
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="content-section py-5">
+    <div class="container py-lg-4">
+      <div class="contact-card p-4 p-md-5 text-center mx-auto">
+        <p class="section-eyebrow mb-2">Contact</p>
+        <h2 class="h2 fw-bold mb-3">Let's connect</h2>
+        <p class="text-body-secondary mx-auto mb-4 contact-copy">
+          Have a question, project idea, or just want to say hello? Feel free to reach out by email or connect on social media.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="mailto:{{ site.email }}" class="btn btn-accent btn-lg px-4">
+            <i class="bi bi-envelope me-2" aria-hidden="true"></i>{{ site.email }}
+          </a>
+        </div>
+        {% if site.socials %}
+          <div class="d-flex justify-content-center gap-3 mt-4">
+            {% for social in site.socials %}
+              <a
+                href="{{ social.url }}"
+                class="social-icon-link"
+                aria-label="{{ social.name }}"
+                title="{{ social.name }}"
+                {% if social.url.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                <i class="bi {{ social.icon }}" aria-hidden="true"></i>
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{
+  "name": "Nicholas Horvath",
+  "initials": "NH",
+  "photo": "img/profile_photo.jpg",
+  "title": "Nicholas Horvath — Personal Website",
+  "description": "Personal website, projects, and notes.",
+  "role": "Developer & Builder",
+  "status": "Open to interesting projects",
+  "headline": "Building clean, thoughtful software for the web.",
+  "intro": "I enjoy designing simple, dependable tools with Python, modern web standards, and a focus on clarity.",
+  "domain": "",
+  "email": "hello@example.com",
+  "location": "Based on Earth",
+  "about": [
+    "I'm a developer who values readable code, fast interfaces, and practical solutions. Most of my work lives at the intersection of Python backends and clean, accessible web experiences.",
+    "Outside of coding, I like exploring new ideas, refining workflows, and sharing small projects along the way. Edit data/site.json to make this page your own."
+  ],
+  "skills": [
+    "Python",
+    "Postgres",
+    "Gemini",
+    "GCP",
+    "AWS"
+  ],
+  "highlights": [
+    {
+      "title": "Effortless",
+      "category": "CRM & AI",
+      "image": "img/work_effortless.png",
+      "logo": "img/logo_effortless.svg",
+      "description": "An AI-native CRM and sales workflow platform that replaces manual data entry with conversational updates, guided work sessions, and MCP integrations.",
+      "tags": ["CRM", "AI", "MCP"],
+      "url": "https://selleffortless.com"
+    },
+    {
+      "title": "Relay",
+      "category": "Family & AI",
+      "image": "img/work_relay.png",
+      "logo": "img/logo_relay.svg",
+      "description": "A private shared brain for households unifying calendars, chores, lists, and notes—with granular privacy circles and AI assistant integration.",
+      "tags": ["Family", "MCP", "Privacy"],
+      "url": "https://families.run"
+    },
+    {
+      "title": "ReferralPods",
+      "category": "Networking",
+      "image": "img/work_referralpods.png",
+      "logo": "img/logo_referralpods.svg",
+      "logo_wordmark": [
+        {"text": "Referral"},
+        {"text": "Pods", "color": "#10B981"}
+      ],
+      "description": "A platform for launching and running independent, category-exclusive referral networking groups with meeting operations, scorecards, and marketing tools.",
+      "tags": ["SaaS", "Networking", "Groups"],
+      "url": "https://referralpods.com"
+    }
+  ],
+  "socials": [
+    {
+      "name": "GitHub",
+      "icon": "bi-github",
+      "url": "https://github.com/yourusername"
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "bi-linkedin",
+      "url": "https://www.linkedin.com/in/yourusername"
+    },
+    {
+      "name": "Email",
+      "icon": "bi-envelope",
+      "url": "mailto:hello@example.com"
+    }
+  ]
+}

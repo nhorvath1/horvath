@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{{ site.title }}{% endblock %}</title>
+    <meta name="description" content="{{ site.description }}" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ site.title }}" />
+    <meta property="og:description" content="{{ site.description }}" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}" />
+
+    <!-- Apply saved or preferred theme before paint to prevent flash -->
+    <script>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("site-theme");
+        } catch (e) {}
+        var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        document.documentElement.setAttribute("data-bs-theme", stored || preferred);
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}" />
+  </head>
+  <body id="top" class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md sticky-top site-navbar">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+          <span class="brand-mark">{{ site.initials }}</span>
+          <span>{{ site.name }}</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-md-last">
+          <button
+            id="theme-toggle"
+            class="btn btn-sm theme-toggle-btn"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle light/dark mode"
+          >
+            <i id="theme-icon" class="bi bi-moon-stars" aria-hidden="true"></i>
+          </button>
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto me-md-3 mb-2 mb-md-0 gap-md-1">
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#highlights">Highlights</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow-1">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer py-4 mt-5">
+      <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+        <p class="mb-0 text-body-secondary small">
+          &copy; {{ current_year }} {{ site.name }}
+        </p>
+        <div class="d-flex align-items-center gap-3">
+          {% for social in site.socials %}
+            <a
+              href="{{ social.url }}"
+              class="footer-social-link"
+              aria-label="{{ social.name }}"
+              {% if social.url.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}
+            >
+              <i class="bi {{ social.icon }}" aria-hidden="true"></i>
+            </a>
+          {% endfor %}
+          <span class="text-body-tertiary" aria-hidden="true">|</span>
+          <a href="#top" class="small text-decoration-none text-body-secondary footer-top-link">
+            Back to top <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  </body>
+</html>
