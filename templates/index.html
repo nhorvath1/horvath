@@ -116,8 +116,8 @@
           <article class="surface-card highlight-card showcase-card position-relative overflow-hidden">
             <div class="row g-0 align-items-stretch">
               {% if item.image %}
-                <div class="col-lg-7{% if loop.index is even %} order-lg-2{% endif %}">
-                  <div class="showcase-media{% if loop.index is even %} showcase-media-alt{% endif %} h-100 d-flex align-items-center">
+                <div class="col-lg-7 order-lg-2">
+                  <div class="showcase-media h-100 d-flex align-items-center">
                     <div class="browser-frame w-100">
                       <div class="browser-frame-bar" aria-hidden="true">
                         <span class="browser-dot"></span>
@@ -138,7 +138,7 @@
                 </div>
               {% endif %}
 
-              <div class="{% if item.image %}col-lg-5{% if loop.index is even %} order-lg-1{% endif %}{% else %}col-12{% endif %} d-flex">
+              <div class="{% if item.image %}col-lg-5 order-lg-1{% else %}col-12{% endif %} d-flex">
                 <div class="p-4 p-lg-5 d-flex flex-column justify-content-center w-100">
                   <div class="mb-3">
                     <span class="category-label">{{ item.category }}</span>

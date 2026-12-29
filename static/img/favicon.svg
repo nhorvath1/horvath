@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Site icon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="H icon">
   <defs>
     <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#4f46e5" />
@@ -6,8 +6,9 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#g)" />
-  <path
-    d="M32 14 L36.5 27.5 L50 32 L36.5 36.5 L32 50 L27.5 36.5 L14 32 L27.5 27.5 Z"
-    fill="#ffffff"
-  />
+  <g fill="#ffffff">
+    <rect x="17" y="15" width="9" height="34" rx="3" />
+    <rect x="38" y="15" width="9" height="34" rx="3" />
+    <rect x="24" y="28" width="16" height="8" />
+  </g>
 </svg>

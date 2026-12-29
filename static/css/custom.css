@@ -65,17 +65,11 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
 }
 
 .brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 2rem;
   height: 2rem;
   border-radius: 0.5rem;
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  display: block;
+  flex-shrink: 0;
 }
 
 .site-navbar .nav-link {
@@ -242,11 +236,6 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
   .showcase-media {
     padding: 1.75rem;
     border-bottom: 0;
-    border-right: 1px solid var(--site-surface-border);
-  }
-
-  .showcase-media-alt {
-    border-right: 0;
     border-left: 1px solid var(--site-surface-border);
   }
 }
